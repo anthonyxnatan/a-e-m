@@ -37,30 +37,50 @@ header{position:absolute;top:0;left:0;right:0;z-index:5}
 .hmeta{color:var(--mute);font-weight:800;margin-bottom:10px}
 .hin p{max-width:56ch;margin:0 0 22px;color:#f6dcea}
 </style>
-<section id="hero"><div class="hin"><span class="kick">Filmes da Barbie dublados</span><h1 id="ht"></h1><div class="hmeta" id="hm"></div><p id="hp"></p><button class="btn" id="hplay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Assistir agora</button></div></section>
+<section id="hero"><div class="hin"><span class="kick" id="hk">Filme completo</span><h1 id="ht"></h1><div class="hmeta" id="hm"></div><p id="hp"></p><button class="btn" id="hplay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Assistir agora</button></div></section>
 
 <style>
-main{max-width:1300px;margin:auto;padding:8px 20px 40px}
-main h2{font-size:24px;font-weight:900;margin:8px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
-.card{background:none;border:0;padding:0;text-align:left;border-radius:16px}
+nav{position:sticky;top:0;z-index:4;background:rgba(26,11,28,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nv{max-width:1300px;margin:auto;padding:10px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nv a{color:var(--ink);text-decoration:none;font-weight:800;padding:8px 16px;border-radius:999px;background:var(--panel);min-height:40px;display:inline-flex;align-items:center}
+.nv a:hover{background:var(--line)}
+.nv input{margin-left:auto;flex:1 1 200px;max-width:320px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+main{max-width:1300px;margin:auto;padding:8px 0 40px}
+.sec{scroll-margin-top:70px}
+.sh{font-size:28px;font-weight:900;margin:30px 20px 4px;color:var(--pink)}
+.row{margin:14px 0 22px}
+.rh{display:flex;align-items:center;gap:10px;padding:0 20px;margin-bottom:10px}
+.rh h3{font-size:21px;font-weight:900;margin:0}
+.rh span{color:var(--mute);font-size:14px;font-weight:700}
+.rw{position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 8px;scroll-padding:0 20px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.arr{position:absolute;top:4px;width:48px;aspect-ratio:auto;height:calc(100% - 70px);border:0;background:rgba(26,11,28,.85);font-size:30px;font-weight:900;display:none;z-index:2}
+.arr.l{left:0;border-radius:0 14px 14px 0}.arr.r{right:0;border-radius:14px 0 0 14px}
+@media(hover:hover){.rw:hover .arr{display:block}}
+.card{flex:none;width:clamp(220px,62vw,300px);scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px 16px;padding:0 20px}
+.grid .card{width:auto}
 .th{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--panel)}
 .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .card:hover .th img{transform:scale(1.05)}
 .th .pl{position:absolute;inset:0;display:grid;place-items:center;opacity:0;background:rgba(26,11,28,.35);transition:opacity .2s}
 .th .pl svg{width:58px;height:58px}
 .card:hover .pl,.card:focus-visible .pl{opacity:1}
-.du{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);font-size:13px;font-weight:800;padding:2px 8px;border-radius:6px}
-.ct{font-weight:900;font-size:17px;line-height:1.25;margin-top:10px}
-.cy{color:var(--mute);font-size:14px;font-weight:700}
+.du{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);font-size:13px;font-weight:800;padding:2px 8px;border-radius:6px}
+.hd{position:absolute;left:8px;top:8px;background:#fff;color:var(--hot);font-size:11px;font-weight:900;padding:1px 7px;border-radius:6px}
+.ct{font-weight:900;font-size:16px;line-height:1.25;margin-top:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cy{color:var(--mute);font-size:13px;font-weight:700}
+.none{padding:0 20px;color:var(--mute)}
 </style>
-<main><h2>Todos os filmes</h2><div class="grid" id="grid"></div></main>
+<nav><div class="nv"><a href="#filmes">Filmes</a><a href="#desenhos">Desenhos</a><a href="#musicas">Músicas</a><input id="q" type="search" placeholder="Buscar" aria-label="Buscar filme ou desenho" autocomplete="off"></div></nav>
+<main id="main"></main>
 
 <style>
 footer{max-width:1300px;margin:auto;padding:20px 20px 44px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer a{color:var(--ink)}
 </style>
-<footer>Filmes completos do canal oficial <a href="https://www.youtube.com/@BarbieBrasil" target="_blank" rel="noopener">Barbie Português</a> (Mattel) no YouTube, que vai liberando títulos novos aos poucos. O A &amp; M não hospeda vídeos: o player é o do próprio YouTube.</footer>
+<footer>Todos os vídeos são dos canais oficiais no YouTube (Barbie Português, Turma da Mônica, Masha e o Urso, Miraculous, Nickelodeon, WB Kids e outros), em 1080p ou mais. O A &amp; M não hospeda vídeos: o player é o do próprio YouTube.</footer>
 
 <style>
 dialog{border:0;padding:0;background:#000;color:var(--ink);width:min(1200px,100vw);max-width:100vw;max-height:100vh;border-radius:14px;overflow:hidden}
@@ -75,38 +95,103 @@ dialog::backdrop{background:rgba(10,3,12,.92)}
 
 <script>
 {
-const F=[
- {id:'UvDeor_51QQ',t:'Barbie em O Quebra-Nozes',y:2001,d:'1h 16min',s:'Clara ganha um boneco quebra-nozes de presente e acaba encolhida numa terra mágica, onde precisa enfrentar o Rei dos Ratos para salvar o reino dos doces.'},
- {id:'lBpitQv-kTI',t:'Barbie e a Magia do Pégaso',y:2005,d:'1h 24min',s:'A princesa Annika vê seu reino ameaçado por um feiticeiro poderoso e parte numa aventura com um cavalo voador mágico para quebrar o feitiço.'},
- {id:'-eCEAeDGDTg',t:'Barbie em As 12 Princesas Bailarinas',y:2006,d:'1h 20min',s:'Genevieve e suas onze irmãs descobrem um mundo encantado onde podem dançar à vontade, e usam esse segredo para salvar o pai e o reino.'},
- {id:'dbJDXswQYBM',t:'Barbie: Escola de Princesas',y:2011,d:'1h 19min',s:'Blair, uma garota comum, ganha uma vaga numa escola de princesas e descobre que pode ter mais a ver com a realeza do que imaginava.'},
- {id:'x27iPHXvJk0',t:'Barbie e Suas Irmãs em Uma Aventura de Cavalos',y:2013,d:'1h 13min',s:'Barbie e as irmãs passam o verão na Suíça, numa escola de equitação, e se aproximam de um cavalo misterioso cercado de lendas.'},
- {id:'P2eo828nhlw',t:'Barbie e Suas Irmãs em Uma Aventura de Cachorrinhos',y:2015,d:'1h 14min',s:'De volta à cidade natal, Barbie, as irmãs e os cachorrinhos saem numa caça ao tesouro cheia de pistas e confusões.'},
- {id:'Xwr5_gKDxMU',t:'Barbie: Cidade Grande, Grandes Sonhos',y:2021,d:'1h 02min',s:'Duas Barbies, uma de Malibu e outra do Brooklyn, se conhecem num curso de música em Nova York e descobrem a força de cantar juntas.'}
+const B='Barbie Português',TM='Turma da Mônica';
+const S=[
+ {sec:'filmes',name:'Filmes',rows:[
+  {t:'Filmes da Barbie',ch:B,f:1,items:[
+   ['UvDeor_51QQ','Barbie em O Quebra-Nozes',4585,2001,'Clara ganha um boneco quebra-nozes e acaba encolhida numa terra mágica, onde precisa enfrentar o Rei dos Ratos para salvar o reino dos doces.'],
+   ['lBpitQv-kTI','Barbie e a Magia do Pégaso',5059,2005,'A princesa Annika vê seu reino ameaçado por um feiticeiro e parte numa aventura com um cavalo voador mágico para quebrar o feitiço.'],
+   ['-eCEAeDGDTg','Barbie em As 12 Princesas Bailarinas',4802,2006,'Genevieve e suas onze irmãs descobrem um mundo encantado onde podem dançar, e usam esse segredo para salvar o pai e o reino.'],
+   ['dbJDXswQYBM','Barbie: Escola de Princesas',4785,2011,'Blair, uma garota comum, ganha uma vaga numa escola de princesas e descobre que pode ter mais a ver com a realeza do que imaginava.'],
+   ['x27iPHXvJk0','Barbie e Suas Irmãs em Uma Aventura de Cavalos',4431,2013,'Barbie e as irmãs passam o verão numa escola de equitação na Suíça e se aproximam de um cavalo misterioso cercado de lendas.'],
+   ['P2eo828nhlw','Barbie e Suas Irmãs em Uma Aventura de Cachorrinhos',4483,2015,'De volta à cidade natal, Barbie, as irmãs e os cachorrinhos saem numa caça ao tesouro cheia de pistas e confusões.'],
+   ['Xwr5_gKDxMU','Barbie: Cidade Grande, Grandes Sonhos',3721,2021,'Uma Barbie de Malibu e outra do Brooklyn se conhecem num curso de música em Nova York e descobrem a força de cantar juntas.']]},
+  {t:'Turma da Mônica: Cine Gibi',ch:TM,f:1,items:[
+   ['Vh8wJw8AunI','Cine Gibi 3: Planos Infalíveis',4262,0,'Cebolinha e Cascão armam mais um plano infalível para pegar o coelhinho da Mônica, e é claro que nada sai como esperado.'],
+   ['RdStCe8mcQc','Cine Gibi 4: Meninas e Meninos',4384,0,'Histórias da turma do Limoeiro sobre a eterna disputa entre meninas e meninos.'],
+   ['JHZ-_0_qbBU','Cine Gibi 5: Luz, Câmera, Ação!',4293,0,'A turma se mete no mundo do cinema em várias histórias cheias de confusão.'],
+   ['hKV_4MEGsgg','Cine Gibi 6: Hora do Banho',4191,0,'Coletânea de histórias da turma, com o Cascão fugindo do banho como sempre.']]},
+  {t:'Mais filmes',ch:'Luccas Neto',f:1,items:[
+   ['x-W7pI74TKo','Luccas Neto em: Perdidos na Noite de Natal',2568,0,'Filme completo de Natal do Luccas Neto, liberado de graça no canal oficial.']]}
+ ]},
+ {sec:'desenhos',name:'Desenhos',rows:[
+  {t:'Miraculous: As Aventuras de Ladybug',ch:'Miraculous',items:[
+   ['-fnCpi_hvbY','Tormenta (Temporada 1, Ep. 1)',1309],['w9eWy5Ujqlg','Ladybug (Temporada 3, Ep. 24)',1309],['H2YOdaFuA2U','Compilação: Simplificador, Qilin e Família Querida',3917],['pOzjjL90vLs','Compilação Heróis: Penaltime, Risco e Contra-Ataque',4015,'4K']]},
+  {t:'Masha e o Urso',ch:'Masha e o Urso',items:[
+   ['VSfoV_xrh78','Viva! Verão! Férias!',3824],['52tORVtmpNU','Não é quem você espera',3907],['vp79lzOMODQ','O Segredo do Chef',4058],['XzyiXwrGiRA','Dia do Mel',4040]]},
+  {t:'Bob Esponja',ch:'Nickelodeon',items:[
+   ['wJE1w0AbkDY','Os 15 melhores episódios',9591],['AK0f43XvWao','Maratona de episódios clássicos',13621]]},
+  {t:'Os Smurfs',ch:'Os Smurfs Brasil',items:[
+   ['5cRfW-Ijrpw','2 horas dos melhores episódios',7919],['zn-7CvRqrd8','Temporada 1: 90 minutos de diversão',5361],['R0JAhn7F0AQ','60 minutos de Smurfs: Coletânea 1',3437]]},
+  {t:'Tom & Jerry',ch:'WB Kids Brasil',items:[
+   ['v74vhVyU51I','Coletânea de desenhos clássicos',1754],['sE26JzsCgEQ','A Noite Divertida',1619],['irhQxrrl7cg','A Gostosura',1573]]},
+  {t:'Turma da Mônica',ch:TM,items:[
+   ['M5Mof0JAUI0','Maratona em Casa com a Turma',3777],['AUebXlvQ8Bg','Maratona Cebolinha e Cascão',2492]]},
+  {t:'Patrulha Canina',ch:'Patrulha Canina Brasil',items:[
+   ['7w6RqAywUR8','Filhotes e o Tesouro do Pirata',1391],['dlQe-QHzFGg','O Acidente de Rubble no Parque',1968]]},
+  {t:'Polly Pocket',ch:'Polly Pocket Português',items:[
+   ['nSEFRPtRNBk','Festa do pijama com a Polly: 7 episódios',4449],['CaaaIVAlGwg','Feliz Ano Novo! Mais de 1 hora de episódios',5084],['t1ggpgH11LE','Temporada 2 completa: 26 episódios',16519]]},
+  {t:'Monster High',ch:'Monster High Português',items:[
+   ['TQ5tVdMedfY','Volume 2: todos os episódios, Parte 1',1535],['UHp8KFC5Ao4','Florripilante, Parte 1',1420]]},
+  {t:'Peppa Pig',ch:'Peppa Pig Brasil',items:[
+   ['unUcKHGyyoQ','Táxi da Srta. Rabbit e outros episódios',3776],['jFh4OLP99C8','Peppa vai ao Bufê de Natal',3088]]},
+  {t:'Pocoyo',ch:'Pocoyo Brasil',items:[
+   ['0rKOPS9zLAM','A Longa Viagem de Trem',7458],['HbhkJYzfG7Y','A Chave Mestra',7583]]},
+  {t:'O Show da Luna',ch:'O Show da Luna',items:[
+   ['FXdKwbOQce4','Melhores episódios da 1ª temporada',3616],['ahm9jfZjuY0','Como é dentro do nosso corpo?',4060]]},
+  {t:'Thomas e Seus Amigos',ch:'Thomas e Seus Amigos',items:[
+   ['EsY4nZ6eWeM','Aventuras em Sodor',3700],['tJotC0GXphY','Vamos Fazer Isso!',3700]]}
+ ]},
+ {sec:'musicas',name:'Músicas',rows:[
+  {t:'Para cantar junto',ch:'',items:[
+   ['5P8GcCpmGYQ','Galinha Pintadinha 1: álbum completo',1776],['I3ema_5Rs1M','Maratona Mundo Bita',3598],['8b8MX2TpCaQ','Bita e os Animais: álbum completo',1638]]}
+ ]}
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(id,q)=>`https://i.ytimg.com/vi/${id}/${q}.jpg`;
+const dur=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?`${h}h ${String(m).padStart(2,'0')}min`:`${m}min`};
 const PLAY='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#ff4fa3"/><path d="M24 18l18 12-18 12z" fill="#fff"/></svg>';
+const ALL=[];
+S.forEach(s=>s.rows.forEach(r=>r.items.forEach(([id,t,sec,y,sin,hd])=>{
+  const full=r.f?t:`${r.t}: ${t}`;
+  ALL.push({id,t:full,short:r.f?t:t,show:r.t,sec,y,s:sin||'',hd:hd||'HD',film:!!r.f,sh:s.sec});
+})));
+const card=f=>`<button class="card" data-id="${esc(f.id)}" aria-label="Assistir ${esc(f.t)}"><div class="th"><img loading="lazy" src="${img(f.id,'hqdefault')}" alt=""><span class="pl">${PLAY}</span><span class="hd">${esc(f.hd)}</span><span class="du">${dur(f.sec)}</span></div><div class="ct">${esc(f.short)}</div><div class="cy">${f.film?(f.y?f.y+' · Filme':'Filme'):esc(f.show)}</div></button>`;
+function home(){
+  $('#main').innerHTML=S.map(s=>`<section class="sec" id="${s.sec}"><h2 class="sh">${s.name}</h2>${s.rows.map(r=>{const it=ALL.filter(f=>f.sh===s.sec&&f.show===r.t);return `<div class="row"><div class="rh"><h3>${esc(r.t)}</h3><span>${it.length}</span></div><div class="rw"><button class="arr l" aria-label="Anterior">‹</button><div class="track">${it.map(card).join('')}</div><button class="arr r" aria-label="Próximo">›</button></div></div>`}).join('')}</section>`).join('');
+}
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+$('#q').addEventListener('input',e=>{
+  const q=norm(e.target.value.trim());
+  if(!q){home();return}
+  const r=ALL.filter(f=>norm(f.t+' '+f.show).includes(q));
+  $('#main').innerHTML=`<h2 class="sh">Resultados</h2>${r.length?`<div class="grid">${r.map(card).join('')}</div>`:'<p class="none">Nada encontrado.</p>'}`;
+});
+home();
 
-$('#grid').innerHTML=F.map((f,i)=>`<button class="card" data-i="${i}" aria-label="Assistir ${esc(f.t)}"><div class="th"><img loading="lazy" src="${img(f.id,'hqdefault')}" alt=""><span class="pl">${PLAY}</span><span class="du">${esc(f.d)}</span></div><div class="ct">${esc(f.t)}</div><div class="cy">${f.y}</div></button>`).join('');
-
-const h=F[Math.floor(Math.random()*F.length)];
+const films=ALL.filter(f=>f.film);
+const h=films[Math.floor(Math.random()*films.length)];
 const hi=new Image();
 hi.onload=()=>{$('#hero').style.backgroundImage=`url("${hi.naturalWidth>200?hi.src:img(h.id,'hqdefault')}")`};
 hi.onerror=()=>{$('#hero').style.backgroundImage=`url("${img(h.id,'hqdefault')}")`};
 hi.src=img(h.id,'maxresdefault');
-$('#ht').textContent=h.t;$('#hm').textContent=`${h.y} · ${h.d} · Dublado`;$('#hp').textContent=h.s;
+$('#ht').textContent=h.t;$('#hm').textContent=[h.y,dur(h.sec),'Dublado'].filter(Boolean).join(' · ');$('#hp').textContent=h.s;
 
 const dlg=$('#dlg'),vw=$('#vw');
 function play(f){
-  vw.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&rel=0&playsinline=1&hl=pt-BR&cc_load_policy=0" title="${esc(f.t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  vw.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&rel=0&playsinline=1&hl=pt-BR&vq=hd1080" title="${esc(f.t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   $('#vt').textContent=f.t;
   dlg.showModal();
 }
 function stop(){vw.innerHTML='';if(dlg.open)dlg.close()}
 $('#hplay').onclick=()=>play(h);
-$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)play(F[+c.dataset.i])});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('button.card');
+  if(c){play(ALL.find(f=>f.id===c.dataset.id));return}
+  const a=e.target.closest('.arr');
+  if(a){const t=a.parentElement.querySelector('.track');t.scrollBy({left:(a.classList.contains('l')?-1:1)*t.clientWidth*.85,behavior:'smooth'})}
+});
 $('#vx').onclick=stop;
 dlg.addEventListener('close',()=>{vw.innerHTML=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)stop()});

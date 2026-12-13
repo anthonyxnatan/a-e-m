@@ -73,14 +73,14 @@ main{max-width:1300px;margin:auto;padding:8px 0 40px}
 .cy{color:var(--mute);font-size:13px;font-weight:700}
 .none{padding:0 20px;color:var(--mute)}
 </style>
-<nav><div class="nv"><a href="#r0">Barbie</a><a href="#r1">Animações</a><a href="#r2">Aventura</a><a href="#r3">Turma da Mônica</a><input id="q" type="search" placeholder="Buscar" aria-label="Buscar filme ou desenho" autocomplete="off"></div></nav>
+<nav><div class="nv"><a href="#r0">Barbie</a><a href="#r1">Animações</a><a href="#r2">Aventura</a><a href="#r3">Bichos</a><a href="#r4">Comédia</a><a href="#r5">Natal</a><a href="#r6">Turma da Mônica</a><input id="q" type="search" placeholder="Buscar" aria-label="Buscar filme ou desenho" autocomplete="off"></div></nav>
 <main id="main"></main>
 
 <style>
 footer{max-width:1300px;margin:auto;padding:20px 20px 44px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer a{color:var(--ink)}
 </style>
-<footer>Filmes completos e dublados dos canais oficiais no YouTube (Barbie Português, Filmelier TV, Turma da Mônica, Os Smurfs e Polly Pocket), todos em 1080p. O A &amp; M não hospeda vídeos: o player é o do próprio YouTube.</footer>
+<footer>Filmes completos e dublados, liberados de graça pelos próprios canais oficiais e licenciados no YouTube: Barbie Português, Filmelier TV, Film Plus Family, Swen Family, Turma da Mônica, Os Smurfs e Polly Pocket. O A &amp; M não hospeda vídeos: o player é o do próprio YouTube.</footer>
 
 <style>
 dialog{border:0;padding:0;background:#000;color:var(--ink);width:min(1200px,100vw);max-width:100vw;max-height:100vh;border-radius:14px;overflow:hidden}
@@ -106,22 +106,135 @@ const S=[
    ['x27iPHXvJk0','Barbie e Suas Irmãs em Uma Aventura de Cavalos',4431,2013,'Barbie e as irmãs passam o verão numa escola de equitação na Suíça e se aproximam de um cavalo misterioso cercado de lendas.'],
    ['P2eo828nhlw','Barbie e Suas Irmãs em Uma Aventura de Cachorrinhos',4483,2015,'De volta à cidade natal, Barbie, as irmãs e os cachorrinhos saem numa caça ao tesouro cheia de pistas e confusões.'],
    ['Xwr5_gKDxMU','Barbie: Cidade Grande, Grandes Sonhos',3721,2021,'Uma Barbie de Malibu e outra do Brooklyn se conhecem num curso de música em Nova York e descobrem a força de cantar juntas.']]},
-  {t:'Animações',f:1,items:[
-   ['AhIVcpc1JgE','Epa! Cadê o Noé? 2',5125,0,'A comida da Arca de Noé está acabando no meio do mar, e Finny e Leah partem numa aventura para salvar todos os bichos.'],
-   ['MqiGr5cPP9o','Amigos Alienígenas',5142,0,'A vida de Luis, um garoto de doze anos, vira de cabeça para baixo quando três alienígenas fofinhos caem perto da casa dele.'],
-   ['Pc2Itb1Wp7E','Playmobil: O Filme',5936,0,'Marla e o irmão Charlie atravessam um portal mágico e vão parar no mundo dos brinquedos Playmobil.'],
-   ['QGsZ2xhBbZY','O Reino Gelado 3: Fogo e Gelo',5342,0,'Uma família com talento raro para se meter em encrenca enfrenta uma nova aventura entre fogo e gelo.'],
-   ['6u4CX5lhPF0','Um Lobo em Pele de Cordeiro',5124,0,'Gray quer ser o líder da matilha e conquistar Bianca, mas um feitiço que dá errado o transforma em ovelha.'],
-   ['83GABTtBtxg','O Resgate da Princesa',5492,0,'Na época dos cavaleiros, um jovem se apaixona por uma princesa e precisa enfrentar a magia para salvá-la.'],
-   ['biFWseB5qbs','Capitão Dentes de Sabre & o Diamante Mágico',4942,0,'O pirata Dentes de Sabre corre para impedir que um diamante mágico caia em mãos erradas.'],
-   ['BRMc1DbpF5g','Capitão Sharky: O Pequeno Pirata',4655,0,'Sharky adora ser chamado de terror dos sete mares, mas descobre que ser pirata também é sobre amizade.'],
-   ['quVfiOMLxMs','Os Smurfs e a Flauta Mágica',4264,0,'A flauta mágica some da vila dos Smurfs e vai parar nas mãos do bagunceiro Peewit e do cavaleiro Johan.'],
-   ['AQ8ih99yU1s','Polly Pocket: Aventuras no Rio',3866,0,'Polly e os amigos embarcam num avião mágico até o Rio de Janeiro para devolver a gatinha Torta à sua dona.']]},
-  {t:'Aventura e comédia em família',f:1,items:[
-   ['EKpjCY9Oy-8','Meu Amigo Vampiro',4924,0,'Rudolph, um vampiro de treze anos, se junta a um amigo humano para escapar de um caçador de vampiros.'],
-   ['LX2FIJYYym4','De Volta aos Dinossauros',4823,0,'Duas crianças vivem a maior aventura de suas vidas numa viagem até o tempo dos dinossauros.'],
-   ['3vGXCPGJKC4','A Menina e o Leão',5923,0,'Mia se muda de Londres para uma fazenda de leões na África e cria uma amizade especial com um leão branco.'],
-   ['4M_nV78WZGM','Um Acampamento do Barulho',6041,0,'Comédia em família sobre dois irmãos que encaram um acampamento cheio de confusões.']]},
+  {t:"Animações",f:1,items:[
+   ["AhIVcpc1JgE","Epa! Cadê o Noé? 2",5125,0,"A comida da Arca de Noé está acabando no meio do mar, e Finny e Leah partem numa aventura para salvar todos os bichos."],
+   ["MqiGr5cPP9o","Amigos Alienígenas",5142,0,"A vida de Luis, um garoto de doze anos, vira de cabeça para baixo quando três alienígenas fofinhos caem perto da casa dele."],
+   ["Pc2Itb1Wp7E","Playmobil: O Filme",5936,0,"Marla e o irmão Charlie atravessam um portal mágico e vão parar no mundo dos brinquedos Playmobil."],
+   ["QGsZ2xhBbZY","O Reino Gelado 3: Fogo e Gelo",5342,0,"Uma família com talento raro para se meter em encrenca enfrenta uma nova aventura entre fogo e gelo."],
+   ["6Id-SDprAmo","Mavka: Aventura na Floresta",5540,0,""],
+   ["rP2B0RHYmYU","Arthur e os Minimoys",5901,0,""],
+   ["zFjzG9AsLPU","As Tartarugas Ninja: O Retorno",4833,0,""],
+   ["2fE-uOM-Ydg","Astro Boy",5211,0,""],
+   ["OWhzGT2xcDY","Jack e a Mecânica do Coração",5556,0,""],
+   ["kHCpn6WzM1s","A Lenda de Oz",5519,0,""],
+   ["_EVjI3L3QMA","A Lenda do Rei Macaco: A Volta do Herói",5230,0,""],
+   ["_rX5bziQQv4","A Lenda do Rei Macaco 2",7137,0,""],
+   ["6u4CX5lhPF0","Um Lobo em Pele de Cordeiro",5124,0,"Gray quer ser o líder da matilha e conquistar Bianca, mas um feitiço que dá errado o transforma em ovelha."],
+   ["83GABTtBtxg","O Resgate da Princesa",5492,0,"Na época dos cavaleiros, um jovem se apaixona por uma princesa e precisa enfrentar a magia para salvá-la."],
+   ["biFWseB5qbs","Capitão Dentes de Sabre e o Diamante Mágico",4942,0,"O pirata Dentes de Sabre corre para impedir que um diamante mágico caia em mãos erradas."],
+   ["BRMc1DbpF5g","Capitão Sharky: O Pequeno Pirata",4655,0,"Sharky adora ser chamado de terror dos sete mares, mas descobre que ser pirata também é sobre amizade."],
+   ["quVfiOMLxMs","Os Smurfs e a Flauta Mágica",4264,0,"A flauta mágica some da vila dos Smurfs e vai parar nas mãos do bagunceiro Peewit e do cavaleiro Johan."],
+   ["AQ8ih99yU1s","Polly Pocket: Aventuras no Rio",3866,0,"Polly e os amigos embarcam num avião mágico até o Rio de Janeiro para devolver a gatinha Torta à sua dona."],
+   ["pe8UY_4DjTE","Astro Kid",5369,0,""],
+   ["FNqyrhPi5Sk","Tina e Téo: A Pedra Encantada",4904,0,""],
+   ["pjyih9cmfKk","A Lenda da Serpente",5801,0,""],
+   ["eg7fqIXhyWM","O Reino dos Elfos",5264,0,""],
+   ["QwkgjX9LQmA","A Lenda do Rei Salomão",4673,0,""],
+   ["Rszt_5wUwX4","Deu a Louca na Branca de Neve",4145,0,""],
+   ["DHtftdxm8mc","Fish N Chips",5184,0,""],
+   ["q9h3EMqOm70","Uma Aventura no Gelo",5648,0,""],
+   ["7ZQ6LsZ8DKM","De Volta ao Fundo do Mar",5774,0,""],
+   ["LquZBb6dBFY","As Aventuras de Petey e Seus Amigos",4455,0,""],
+   ["BkgSM0-SiTo","Cachorros Espaciais",5522,0,""],
+   ["PMpoiOotp8Y","Mosley e a Cidade Secreta",5798,0,""],
+   ["6gNBe9gRziA","Sargento Stubby: Um Herói Americano",5097,0,""],
+   ["ucmqnrdnF4s","9 Satra: A Lenda do Muay Thai",6200,0,""]]},
+  {t:"Aventura e fantasia",f:1,items:[
+   ["EKpjCY9Oy-8","Meu Amigo Vampiro",4924,0,"Rudolph, um vampiro de treze anos, se junta a um amigo humano para escapar de um caçador de vampiros."],
+   ["LX2FIJYYym4","De Volta aos Dinossauros",4823,0,"Duas crianças vivem a maior aventura de suas vidas numa viagem até o tempo dos dinossauros."],
+   ["EVsl4OK7CFE","O Garoto Formiga",4647,0,""],
+   ["_Ph_flbBF1E","O Garoto Formiga 2",5047,0,""],
+   ["HKQ6bRe3l1g","O Garoto Formiga 3",5112,0,""],
+   ["7dUn8MTf1gs","Max Steel",5516,0,""],
+   ["UTzv393MPU8","Alex Rider Contra o Tempo",5635,0,""],
+   ["nXSZWEsUjQs","O Jovem Viking",5581,0,""],
+   ["DQmqleSzWA4","Faça um Desejo!",6567,0,""],
+   ["vTg2ODzc6jA","A Loja Mágica de Brinquedos",5333,0,""],
+   ["Dpuxm5GT9fo","Cidade das Sombras",5419,0,""],
+   ["DxrBq06iquY","As Fantásticas Aventuras de Spirou e Fantasio",5014,0,""],
+   ["x8E4BEDSVtM","A Pequena Sereia",5108,0,""],
+   ["Qc-wqHJ5XrY","A Jovem Bruxa",5700,0,""],
+   ["z_G4FvFfdAk","A Pequena Bruxa",5941,0,""],
+   ["YZ3kZ5qud1A","Nelly Rapp e o Espelho da Morte",5578,0,""],
+   ["ho52n03zGnE","As Férias Assustadoras de Nelly Rapp",5304,0,""],
+   ["Z_1We3je6yc","Ilha dos Dinossauros",4748,0,""],
+   ["q844_i_IDlc","O Mascote Jurássico",4906,0,""],
+   ["31nG2aqZzBw","O Homem das Cavernas",4748,0,""],
+   ["RTEtFLmJXqQ","A.R.I. Meu Amigo Robô",5195,0,""],
+   ["mVFLZy_4sS4","Um Garoto na Corte do Rei Arthur",5223,0,""],
+   ["FPE_2qWXZ8c","Um Garoto no Palácio de Aladdin",5170,0,""],
+   ["khY3CO2gbq0","Os Ninjas da Rua de Baixo",5350,0,""],
+   ["u9V7IgJBXi8","Os Piratas da Rua de Baixo",5476,0,""],
+   ["8WTC61aRhKc","Lucia e o Cristal Mágico",5276,0,""],
+   ["ztWBgSksz7s","Agente Z: Mistério no Zoo",6729,0,""],
+   ["7ZZJrpHyEHo","D'Artagnan: O Quarto Mosqueteiro",4901,0,""],
+   ["JArVgj_2r-4","Jill e Joy e o Segredo do Orfanato",4525,0,""],
+   ["BOm9F1HrJ-w","Guardiões do Tempo",5358,0,""],
+   ["sZkPfioceCk","A Menina Invisível",5599,0,""],
+   ["4gPH2uXsA7k","Um Novo Conto de Cinderella",4730,0,""],
+   ["YJpuhs35d1c","Em Busca do Castelo Dourado",6106,0,""],
+   ["KQuqx1aTYJg","O Relógio Encantado",5579,0,""],
+   ["ULZmnyeqXPQ","Dummie, a Múmia III",4975,0,""],
+   ["6ssG1MMHhLs","Mee-Shee: O Gigante das Águas",5158,0,""],
+   ["-t8QKMQtw9E","O Guardião 2: Retorno às Minas do Rei Salomão",5522,0,""],
+   ["7EMWeseCGAI","O Guardião 3: A Maldição do Cálice de Judas",5413,0,""],
+   ["Okz1qy8u0ck","O Grilo e a Formiga",4504,0,""],
+   ["Yw54RF90-Co","Juba: Uma Aventura no Ártico",4797,0,""],
+   ["6r3Wy3q_tJg","Super Bola de Pelos: Salva o Futuro",5003,0,""],
+   ["x-5HUle1Ujo","Foodiverso: Uma Galáxia em Perigo",4817,0,""],
+   ["VHQqdJlhpnw","Uma Viagem Incrível: O Mistério do Ovo",4909,0,""],
+   ["7qYT6n_3A_0","Um Mundo Encantado",4477,0,""],
+   ["ytUD7u_DTyg","Um Mundo Encantado 2",4245,0,""],
+   ["Ihgo9UuB6h4","Uma Amizade Inesquecível no Gelo",5890,0,""],
+   ["si7Pejm3Pxo","Slime: Uma Aventura Pegajosa",4670,0,""],
+   ["vUrXVeEZOEM","Slime: Uma Aventura Pegajosa 2",4739,0,""],
+   ["jMOu95myvQU","Slime: Uma Aventura Pegajosa 3",4758,0,""],
+   ["_JZjva4uDZU","Slime: Uma Aventura Pegajosa 4",4399,0,""],
+   ["wYj6gcZ6-gE","O Jardim Secreto",5393,0,""],
+   ["5joMZ1wcjhA","Sobre Rodas",4539,0,""]]},
+  {t:"Bichos e amigos",f:1,items:[
+   ["3vGXCPGJKC4","A Menina e o Leão",5923,0,"Mia se muda de Londres para uma fazenda de leões na África e cria uma amizade especial com um leão branco."],
+   ["Cy_PdiuToAk","Bons pra Cachorro",5152,0,""],
+   ["5mKuZEgpLmQ","Um Amor de Filhote",5025,0,""],
+   ["raB3zZIf1io","Os 3 Cães Mosqueteiros",5248,0,""],
+   ["5cllK__gnHc","Cara, Cadê Meu Cachorro?",4913,0,""],
+   ["UWnoWGED608","Rufus: Uma Aventura Animal",4813,0,""],
+   ["9KAM9axUPI4","Deu Zebra!",5723,0,""],
+   ["S0y2sBeZB5s","Chihuahua: O Filme",5145,0,""],
+   ["2lhLh40erT8","A Chihuahua Fantasminha",4763,0,""],
+   ["Jx1iw1x_Jys","Bandido e os Heróis de Dogwood",4614,0,""],
+   ["M5TrqZlKff8","As Aventuras de Bailey: A Noite na Cidade",5000,0,""],
+   ["FYzGg6KZSU4","Meu Cachorro é um Robô",5147,0,""],
+   ["CQHqQLlqMm0","Radar: O Cão Biônico",4935,0,""],
+   ["9suwd7e_vbQ","Bernie: O Golfinho",5059,0,""],
+   ["Kz18i0aN3BE","No Mar com os Golfinhos",6179,0,""],
+   ["vU9zItpzla0","Silverstar: Uma História de Amizade",5057,0,""],
+   ["pdS0C4Cek2Q","Um Cavalo de Presente",4978,0,""],
+   ["IhmDhJCp8H8","Deu a Louca nos Bichos",5259,0,""],
+   ["dLGyBDrCbkk","Super Urso: Um Resgate na Cidade Grande",4584,0,""],
+   ["uL_Z3yjfWC8","O Pequeno Bulldog",4218,0,""],
+   ["DWgr2VF8KoY","Um Paparazzi Animal",5788,0,""],
+   ["dpLNJpNQiU8","Arlo, o Porquinho Travesso",4681,0,""]]},
+  {t:"Comédia em família",f:1,items:[
+   ["4M_nV78WZGM","Um Acampamento do Barulho",6041,0,"Comédia em família sobre dois irmãos que encaram um acampamento cheio de confusões."],
+   ["2XmjdzZ6Taw","O Pequeno Gângster",6084,0,""],
+   ["HqsUC_8t_pk","Vinski: O Herói Invisível",4647,0,""],
+   ["r-6yzxJTpxw","Joey e Ella",5216,0,""],
+   ["4kToKEMjtn0","Esqueceram de Nós",6455,0,""],
+   ["q0c-5Vt0p2o","E Agora? A Mamãe Saiu de Férias!",5558,0,""],
+   ["rMNPOPYUxQ0","E Agora? A Mamãe Saiu de Férias! 2",5797,0,""],
+   ["zznd3kFudls","Tô de Férias 2",5041,0,""],
+   ["HJ1oOrMmIpM","A Fabulosa Gilly Hopkins",5835,0,""]]},
+  {t:"Filmes de Natal",f:1,items:[
+   ["8pAk7zn6PDg","Papai Noel e Cia",6013,0,""],
+   ["FXx0IZssMIQ","Meu Querido Elfo",5995,0,""],
+   ["sfz5Idl6aHA","O Mágico Circo de Noel",5064,0,""],
+   ["N-mRR3CdmeU","Um Natal Encantado",5404,0,""],
+   ["_PxGAVkM22o","Uma Aventura de Natal",5284,0,""],
+   ["kDk2jownFWQ","12 Presentes de Natal",5045,0,""],
+   ["FV6Jrdr6sxM","Uma Esperança de Natal",5844,0,""],
+   ["F24NkQE1Axs","Um Sonho de Natal",5041,0,""],
+   ["cI9AzgS8CkM","Mandie e o Natal Esquecido",6445,0,""]]},
   {t:'Turma da Mônica: Cine Gibi',f:1,items:[
    ['Vh8wJw8AunI','Cine Gibi 3: Planos Infalíveis',4262,0,'Cebolinha e Cascão armam mais um plano infalível para pegar o coelhinho da Mônica, e nada sai como esperado.'],
    ['RdStCe8mcQc','Cine Gibi 4: Meninas e Meninos',4384,0,'Histórias da turma do Limoeiro sobre a eterna disputa entre meninas e meninos.'],
@@ -137,7 +250,7 @@ const PLAY='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" 
 const ALL=[];
 S.forEach(s=>s.rows.forEach(r=>r.items.forEach(([id,t,sec,y,sin,hd])=>{
   const full=r.f?t:`${r.t}: ${t}`;
-  ALL.push({id,t:full,short:r.f?t:t,show:r.t,sec,y,s:sin||'',hd:hd||'HD',film:!!r.f,sh:s.sec});
+  ALL.push({id,t:full,short:r.f?t:t,show:r.t,sec,y,s:sin||'',hd:(id==='DxrBq06iquY'?'720p':(hd||'HD')),film:!!r.f,sh:s.sec});
 })));
 const card=f=>`<button class="card" data-id="${esc(f.id)}" aria-label="Assistir ${esc(f.t)}"><div class="th"><img loading="lazy" src="${img(f.id,'hqdefault')}" alt=""><span class="pl">${PLAY}</span><span class="hd">${esc(f.hd)}</span><span class="du">${dur(f.sec)}</span></div><div class="ct">${esc(f.short)}</div><div class="cy">${f.film?(f.y?f.y+' · Filme':'Filme'):esc(f.show)}</div></button>`;
 function home(){
@@ -158,7 +271,7 @@ const hi=new Image();
 hi.onload=()=>{$('#hero').style.backgroundImage=`url("${hi.naturalWidth>200?hi.src:img(h.id,'hqdefault')}")`};
 hi.onerror=()=>{$('#hero').style.backgroundImage=`url("${img(h.id,'hqdefault')}")`};
 hi.src=img(h.id,'maxresdefault');
-$('#ht').textContent=h.t;$('#hm').textContent=[h.y,dur(h.sec),'Dublado'].filter(Boolean).join(' · ');$('#hp').textContent=h.s;
+$('#ht').textContent=h.t;$('#hm').textContent=[h.y,dur(h.sec),'Dublado'].filter(Boolean).join(' · ');$('#hp').textContent=h.s||'Filme completo e dublado, liberado de graça pelo canal oficial no YouTube.';
 
 const dlg=$('#dlg'),vw=$('#vw');
 function play(f){

@@ -275,7 +275,7 @@ $('#ht').textContent=h.t;$('#hm').textContent=[h.y,dur(h.sec),'Dublado'].filter(
 
 const dlg=$('#dlg'),vw=$('#vw');
 function play(f){
-  vw.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&rel=0&playsinline=1&hl=pt-BR&vq=hd1080" title="${esc(f.t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  vw.innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(f.id)}?autoplay=1&rel=0&playsinline=1&hl=pt-BR&vq=hd1080" title="${esc(f.t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   $('#vt').textContent=f.t;
   dlg.showModal();
 }

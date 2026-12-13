@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A &amp; M</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f1e;--panel:#171a30;--line:#262a48;--ink:#f3f1ea;--mute:#a7a9c2;--pop:#ff4d6d;--coral:#ff6b5b;--free:#3ddc97;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.btn{border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800;background:var(--line);display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--pop);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.13)}
+.note{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(13,15,30,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1400px;margin:auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;margin-right:auto;background:none;border:0;padding:0}
+.logo span{color:var(--pop)}
+nav{display:flex;gap:4px;overflow-x:auto;order:3;width:100%;scrollbar-width:none}
+nav button{border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:800;color:var(--mute);min-height:40px;white-space:nowrap}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.search{flex:1 1 220px;max-width:360px;display:flex}
+.search input{width:100%;font-size:16px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.tog{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mute);min-height:44px;cursor:pointer;white-space:nowrap}
+.tog input{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:.2s;flex:none}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tog input:checked{background:var(--free)}
+.tog input:checked::after{left:21px}
+.tog.k input:checked{background:var(--pop)}
+@media(min-width:1100px){nav{order:0;width:auto}.logo{margin-right:0}.search{margin-left:auto}}
+</style>
+<header>
+ <div class="bar">
+  <button class="logo" id="home" aria-label="Início"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28.5S3.5 21 3.5 12.3A6.6 6.6 0 0 1 16 9a6.6 6.6 0 0 1 12.5 3.3C28.5 21 16 28.5 16 28.5z" fill="#ff4d6d"/><path d="M9.5 10.5a3.6 3.6 0 0 0-2.6 3.2" stroke="#ffd1da" stroke-width="2" stroke-linecap="round" fill="none"/></svg>A <span>&amp;</span> M</button>
+  <nav id="nav" aria-label="Seções"></nav>
+  <form class="search" id="sform" role="search"><input id="q" type="search" placeholder="Buscar filme, série ou desenho" aria-label="Buscar" autocomplete="off"></form>
+  <label class="tog" title="Mostra só o que está grátis em serviços oficiais no Brasil"><input type="checkbox" id="free"> Só grátis</label>
+  <label class="tog k" title="Mostra só desenhos e filmes para crianças"><input type="checkbox" id="kids"> Modo infantil</label>
+ </div>
+</header>
+
+<style>
+#hero{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;background:#151833 center 20%/cover no-repeat}
+#hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,30,.96) 0%,rgba(13,15,30,.65) 45%,rgba(13,15,30,.1) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 45%)}
+.hin{position:relative;max-width:1400px;width:100%;margin:auto;padding:48px 20px 40px}
+.tag{display:inline-block;background:var(--free);color:#002414;font-weight:900;font-size:13px;padding:3px 10px;border-radius:99px}
+.hin h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:12px 0 10px;max-width:18ch;font-weight:900}
+.hin p{max-width:60ch;color:#dcdbe6;margin:0 0 20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section id="hero"><div class="hin"><span class="tag" id="htag">Carregando</span><h1 id="htitle">A &amp; M</h1><p id="hov">Filmes, séries e desenhos para a família toda.</p><div class="acts" id="hacts"></div></div></section>
+
+<style>
+main{max-width:1400px;margin:auto;padding:0 0 40px;min-height:40vh}
+.row{margin:22px 0 26px}
+.rh{display:flex;align-items:center;gap:12px;padding:0 20px;margin-bottom:10px}
+.rh h2{font-size:22px;line-height:1.2;margin:0;font-weight:900}
+.more{margin-left:auto;background:none;border:0;color:var(--pop);font-weight:800;min-height:44px;white-space:nowrap}
+.rw{position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;scroll-padding:0 20px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.arr{position:absolute;top:4px;bottom:60px;width:46px;border:0;background:rgba(13,15,30,.8);font-size:30px;font-weight:900;display:none;z-index:2}
+.arr.l{left:0;border-radius:0 12px 12px 0}.arr.r{right:0;border-radius:12px 0 0 12px}
+@media(hover:hover){.rw:hover .arr{display:block}}
+.card{flex:none;width:clamp(118px,30vw,172px);scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;border-radius:12px}
+.post{aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--panel);position:relative;transition:transform .2s}
+.post img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;font-weight:800;color:var(--mute)}
+.card:hover .post{transform:translateY(-4px)}
+.ct{font-weight:800;font-size:14px;margin-top:6px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cy{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 12px;padding:0 20px}
+.grid .card{width:auto}
+.empty{padding:0 20px;color:var(--mute);grid-column:1/-1}
+.skel .post{animation:pulse 1.1s infinite alternate}
+@keyframes pulse{to{opacity:.4}}
+</style>
+<main id="main"></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px 20px 40px;max-width:1400px;margin:auto}
+</style>
+<footer><p class="note">O A &amp; M não hospeda nem transmite vídeos. Os botões levam aos serviços oficiais (como Pluto TV, Plex e Libreflix). Catálogo e informações de onde assistir: TMDB e JustWatch. Este site usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p></footer>
+
+<style>
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:18px;width:min(900px,96vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(5,6,14,.82)}
+.mb{aspect-ratio:16/7;background:#000 center 20%/cover;position:relative}
+.mb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel),transparent 65%)}
+.x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.65);font-size:24px;line-height:1}
+.mc{padding:0 24px 26px;margin-top:-44px;position:relative}
+.mc h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.meta{color:var(--mute);font-weight:700;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
+.ov{max-width:70ch}
+.mc h3{font-size:16px;margin:20px 0 8px}
+.pl{display:flex;flex-wrap:wrap;gap:10px}
+.pv{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:6px 14px 6px 6px;font-weight:700;font-size:14px;text-decoration:none;min-height:48px}
+.pv img{width:36px;height:36px;border-radius:8px}
+.pv:hover{outline:2px solid var(--line)}
+.gfree{color:var(--free)}
+.mc .track{padding:4px 0 8px}
+#setup .mc{margin:0;padding:28px}
+#setup ol{padding-left:20px}
+#setup li{margin:6px 0}
+#kform{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#kin{flex:1 1 260px;font-size:16px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+#kerr{color:var(--coral);font-weight:700;min-height:1.5em}
+</style>
+<dialog id="dlg" aria-label="Detalhes"><button class="x" id="dx" aria-label="Fechar">×</button><div id="dbody"></div></dialog>
+
+<dialog id="setup" aria-label="Configurar chave do TMDB">
+ <div class="mc">
+  <h2>Vamos ligar o catálogo</h2>
+  <p>O A &amp; M busca filmes, séries e desenhos no TMDB, um catálogo gratuito. Você só precisa de uma chave grátis, e isso é feito uma vez só:</p>
+  <ol>
+   <li>Crie uma conta em <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>.</li>
+   <li>Vá em <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Configurações → API</a> e peça uma chave (uso pessoal).</li>
+   <li>Copie a <b>Chave da API</b> (ou o <b>Token de leitura</b>) e cole aqui.</li>
+  </ol>
+  <form id="kform"><input id="kin" placeholder="Cole sua chave do TMDB" aria-label="Chave do TMDB" autocomplete="off" spellcheck="false"><button class="btn main" id="ksave">Salvar e entrar</button></form>
+  <p id="kerr" role="alert"></p>
+  <p class="note">A chave fica guardada só neste navegador. Em cada aparelho da família, cole a mesma chave uma vez.</p>
+ </div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG='https://image.tmdb.org/t/p/';
+const TABS=[['inicio','Início'],['filmes','Filmes'],['series','Séries'],['desenhos','Desenhos'],['lista','Minha lista']];
+const st={tab:LS.get('cf_tab','inicio'),free:LS.get('cf_free',true),kids:LS.get('cf_kids',false),list:LS.get('cf_list',[]),view:null};
+const KEY_PADRAO='f9c63166c41cd2aa15ff0b8d3f539838';
+let key=LS.get('cf_key','')||KEY_PADRAO;
+const main=$('#main'),hero=$('#hero'),dlg=$('#dlg'),dbody=$('#dbody'),setup=$('#setup');
+
+/* ---------- API ---------- */
+async function api(path,params={},k=key){
+  const u=new URL('https://api.themoviedb.org/3'+path);
+  const p={language:'pt-BR',...params};
+  const bearer=k.length>40;
+  if(!bearer)p.api_key=k;
+  for(const n in p)if(p[n]!==undefined&&p[n]!=='')u.searchParams.set(n,p[n]);
+  const h={accept:'application/json'};
+  if(bearer)h.Authorization='Bearer '+k;
+  const r=await fetch(u,{headers:h});
+  if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}
+  return r.json();
+}
+const BAD={movie:'27,53,80,10749,10752',tv:'80,18,9648,10768,10763,10764,10766,10767'};
+const KIDG={movie:[16,10751],tv:[16,10762,10751]};
+function disc(type,extra={}){
+  const p={sort_by:'popularity.desc',include_adult:false,watch_region:'BR',...extra};
+  if(st.free)p.with_watch_monetization_types='free|ads';
+  if(st.kids){
+    p.without_genres=BAD[type];
+    if(!p.with_genres)p.with_genres=KIDG[type].join('|');
+  }
+  return api('/discover/'+type,p);
+}
+function kidsOk(x){
+  const t=x.media_type||x._type,g=x.genre_ids||(x.genres||[]).map(z=>z.id);
+  const bad=(BAD[t]||'').split(',').map(Number);
+  return g.some(i=>(KIDG[t]||[]).includes(i))&&!g.some(i=>bad.includes(i));
+}
+
+/* ---------- Prateleiras ---------- */
+const R=(t,type,p={})=>({t,type,p});
+function rowsFor(tab){
+  const k=st.kids;
+  const M={
+    inicio:k?[
+      R('Desenhos em alta','movie',{with_genres:'16'}),
+      R('Desenhos em série','tv',{with_genres:'16'}),
+      R('Filmes para a família','movie',{with_genres:'10751'}),
+      R('Séries infantis','tv',{with_genres:'10762'}),
+      R('Aventuras em família','movie',{with_genres:'12,10751'}),
+      R('Comédias em família','movie',{with_genres:'35,10751'})
+    ]:[
+      R('Filmes em alta','movie'),
+      R('Séries em alta','tv'),
+      R('Desenhos e animações','movie',{with_genres:'16'}),
+      R('Para ver em família','movie',{with_genres:'10751'}),
+      R('Comédia','movie',{with_genres:'35'}),
+      R('Ação e aventura','movie',{with_genres:'28|12'}),
+      R('Cinema brasileiro','movie',{with_origin_country:'BR'}),
+      R('Clássicos','movie',{'primary_release_date.lte':'1989-12-31'}),
+      R('Mais bem avaliados','movie',{sort_by:'vote_average.desc','vote_count.gte':300})
+    ],
+    filmes:k?[
+      R('Animação','movie',{with_genres:'16'}),
+      R('Família','movie',{with_genres:'10751'}),
+      R('Aventura em família','movie',{with_genres:'12,10751'}),
+      R('Comédia em família','movie',{with_genres:'35,10751'}),
+      R('Fantasia em família','movie',{with_genres:'14,10751'})
+    ]:[
+      R('Em alta','movie'),
+      R('Comédia','movie',{with_genres:'35'}),
+      R('Ação','movie',{with_genres:'28'}),
+      R('Aventura','movie',{with_genres:'12'}),
+      R('Família','movie',{with_genres:'10751'}),
+      R('Ficção científica','movie',{with_genres:'878'}),
+      R('Suspense','movie',{with_genres:'53'}),
+      R('Terror','movie',{with_genres:'27'}),
+      R('Romance','movie',{with_genres:'10749'}),
+      R('Documentários','movie',{with_genres:'99'}),
+      R('Cinema brasileiro','movie',{with_origin_country:'BR'}),
+      R('Clássicos','movie',{'primary_release_date.lte':'1989-12-31'})
+    ],
+    series:k?[
+      R('Desenhos em série','tv',{with_genres:'16'}),
+      R('Infantil','tv',{with_genres:'10762'}),
+      R('Família','tv',{with_genres:'10751'}),
+      R('Comédia em família','tv',{with_genres:'35,10751'})
+    ]:[
+      R('Em alta','tv'),
+      R('Comédia','tv',{with_genres:'35'}),
+      R('Drama','tv',{with_genres:'18'}),
+      R('Ação e aventura','tv',{with_genres:'10759'}),
+      R('Ficção e fantasia','tv',{with_genres:'10765'}),
+      R('Crime','tv',{with_genres:'80'}),
+      R('Mistério','tv',{with_genres:'9648'}),
+      R('Reality shows','tv',{with_genres:'10764'}),
+      R('Novelas','tv',{with_genres:'10766'}),
+      R('Documentários','tv',{with_genres:'99'}),
+      R('Séries brasileiras','tv',{with_origin_country:'BR'})
+    ],
+    desenhos:[
+      R('Filmes de animação','movie',{with_genres:'16'}),
+      R('Desenhos em série','tv',{with_genres:'16'}),
+      R('Infantil','tv',{with_genres:'10762'}),
+      R('Animação em família','movie',{with_genres:'16,10751'}),
+      ...(k?[]:[R('Animes','tv',{with_genres:'16',with_original_language:'ja'}),R('Filmes de anime','movie',{with_genres:'16',with_original_language:'ja'})]),
+      R('Clássicos da animação','movie',{with_genres:'16','primary_release_date.lte':'1999-12-31'})
+    ]
+  };
+  return M[tab]||M.inicio;
+}
+
+/* ---------- Cartões ---------- */
+const yr=it=>(it.release_date||it.first_air_date||'').slice(0,4);
+function card(it){
+  const type=it.media_type||it._type,title=it.title||it.name||'';
+  const img=it.poster_path?`<img loading="lazy" src="${IMG}w342${esc(it.poster_path)}" alt="">`:`<span class="ph">${esc(title)}</span>`;
+  return `<button class="card" data-id="${esc(it.id)}" data-type="${esc(type)}" aria-label="${esc(title)}"><div class="post">${img}</div><div class="ct">${esc(title)}</div><div class="cy">${esc(yr(it))}${type==='tv'?' · Série':''}</div></button>`;
+}
+const skel=(n=8)=>Array.from({length:n},()=>'<div class="card skel"><div class="post"></div></div>').join('');
+const inList=(t,id)=>st.list.some(x=>x._type===t&&String(x.id)===String(id));
+function toggleList(it){
+  const t=it.media_type||it._type;
+  if(inList(t,it.id))st.list=st.list.filter(x=>!(x._type===t&&String(x.id)===String(it.id)));
+  else st.list.unshift({id:it.id,_type:t,title:it.title,name:it.name,poster_path:it.poster_path,release_date:it.release_date,first_air_date:it.first_air_date,genre_ids:it.genre_ids||(it.genres||[]).map(g=>g.id)});
+  LS.set('cf_list',st.list);
+}
+
+/* ---------- Destaque ---------- */
+function setHero(it){
+  const t=it.media_type||it._type;
+  hero.style.backgroundImage=it.backdrop_path?`url("${IMG}w1280${it.backdrop_path}")`:'';
+  $('#htag').textContent=st.free?'Grátis no Brasil':(t==='tv'?'Série em alta':'Filme em alta');
+  $('#htitle').textContent=it.title||it.name;
+  $('#hov').textContent=it.overview||'';
+  const acts=$('#hacts');
+  const paint=()=>{acts.innerHTML=`<button class="btn main" id="hgo">Onde assistir</button><button class="btn ghost" id="hls">${inList(t,it.id)?'Na minha lista ✓':'+ Minha lista'}</button>`;
+    $('#hgo').onclick=()=>openItem(t,it.id);
+    $('#hls').onclick=()=>{toggleList(it);paint()}};
+  paint();
+}
+
+/* ---------- Telas ---------- */
+let tok=0;
+function paintNav(){
+  $('#nav').innerHTML=TABS.map(([id,l])=>`<button data-tab="${id}" aria-current="${!st.view&&st.tab===id}">${l}</button>`).join('');
+}
+function errMsg(e){
+  if(e.status===401){openSetup('O TMDB não aceitou a chave. Confira e cole de novo.');return 'Chave do TMDB inválida.'}
+  if(e instanceof TypeError)return 'Sem conexão com o catálogo. Confira a internet.';
+  return 'Não deu para carregar agora.';
+}
+async function render(){
+  const my=++tok;
+  paintNav();
+  main.innerHTML='';
+  if(!key){hero.hidden=true;return}
+  if(st.view)return renderGrid(my);
+  if(st.tab==='lista')return renderList();
+  hero.hidden=false;
+  const rows=rowsFor(st.tab);
+  let heroSet=false;
+  const els=rows.map(r=>{
+    const s=document.createElement('section');s.className='row';
+    s.innerHTML=`<div class="rh"><h2>${esc(r.t)}</h2><button class="more">Ver tudo</button></div><div class="rw"><button class="arr l" aria-label="Anterior">‹</button><div class="track">${skel()}</div><button class="arr r" aria-label="Próximo">›</button></div>`;
+    s.querySelector('.more').onclick=()=>{st.view={kind:'more',row:r};render();scrollTo(0,0)};
+    main.append(s);return s;
+  });
+  await Promise.all(rows.map(async(r,i)=>{
+    try{
+      const d=await disc(r.type,r.p);
+      if(my!==tok)return;
+      const items=d.results.map(x=>(x._type=r.type,x));
+      if(!items.length){els[i].remove();return}
+      els[i].querySelector('.track').innerHTML=items.map(card).join('');
+      if(!heroSet){const c=items.filter(x=>x.backdrop_path).slice(0,6);if(c.length){heroSet=true;setHero(c[Math.floor(Math.random()*c.length)])}}
+    }catch(e){if(my!==tok)return;els[i].querySelector('.track').innerHTML=`<p class="empty">${esc(errMsg(e))}</p>`}
+  }));
+  if(my===tok&&!main.querySelector('.card,.empty')){
+    hero.hidden=true;
+    main.innerHTML=`<p class="empty" style="margin-top:32px">Nada grátis apareceu nesta seção agora. Desligue “Só grátis” para ver o catálogo completo.</p>`;
+  }
+}
+function renderList(){
+  hero.hidden=true;
+  let items=st.list;if(st.kids)items=items.filter(kidsOk);
+  main.innerHTML=`<div class="rh" style="margin-top:28px"><h2>Minha lista</h2></div><div class="grid">${items.length?items.map(card).join(''):'<p class="empty">Sua lista está vazia. Abra um título e toque em “+ Minha lista”.</p>'}</div>`;
+}
+async function renderGrid(my){
+  hero.hidden=true;
+  const v=st.view,isS=v.kind==='search';
+  main.innerHTML=`<div class="rh" style="margin-top:24px;flex-wrap:wrap"><button class="btn ghost" id="back">← Voltar</button><h2>${esc(isS?`Resultados para “${v.q}”`:v.row.t)}</h2></div>${isS&&st.free?'<p class="note" style="padding:0 20px">A busca mostra todos os títulos. Abra um para ver se está grátis em algum serviço.</p>':''}<div class="grid" id="g">${skel(12)}</div><div style="text-align:center;margin:28px"><button class="btn" id="lm" hidden>Carregar mais</button></div>`;
+  const g=$('#g'),lm=$('#lm');let page=0;
+  $('#back').onclick=()=>{st.view=null;$('#q').value='';render()};
+  async function load(){
+    page++;lm.disabled=true;
+    try{
+      const d=isS?await api('/search/multi',{query:v.q,page,include_adult:false}):await disc(v.row.type,{...v.row.p,page});
+      if(my!==tok)return;
+      let items=d.results;
+      if(isS)items=items.filter(x=>x.media_type==='movie'||x.media_type==='tv');else items.forEach(x=>x._type=v.row.type);
+      if(st.kids)items=items.filter(kidsOk);
+      if(page===1)g.innerHTML='';
+      g.insertAdjacentHTML('beforeend',items.map(card).join(''));
+      if(page===1&&!items.length)g.innerHTML='<p class="empty">Nada encontrado.</p>';
+      lm.hidden=page>=Math.min(d.total_pages,40);
+    }catch(e){if(my!==tok)return;g.innerHTML=`<p class="empty">${esc(errMsg(e))}</p>`}
+    lm.disabled=false;
+  }
+  lm.onclick=load;load();
+}
+
+/* ---------- Detalhes ---------- */
+const SITES={'Pluto TV':'https://pluto.tv/br','Plex':'https://watch.plex.tv/pt-BR','Plex Channel':'https://watch.plex.tv/pt-BR','Libreflix':'https://libreflix.org','Mercado Play':'https://play.mercadolivre.com.br','ViX':'https://vix.com','VIX':'https://vix.com','Samsung TV Plus':'https://www.samsungtvplus.com'};
+function provBlock(title,list,link,cls){
+  if(!list.length)return '';
+  const seen=new Set();
+  const chips=list.filter(p=>!seen.has(p.provider_id)&&seen.add(p.provider_id)).map(p=>{
+    const href=SITES[p.provider_name]||link;
+    const logo=p.logo_path?`<img src="${IMG}w92${esc(p.logo_path)}" alt="">`:'';
+    return href?`<a class="pv" href="${esc(href)}" target="_blank" rel="noopener">${logo}${esc(p.provider_name)}</a>`:`<span class="pv">${logo}${esc(p.provider_name)}</span>`;
+  }).join('');
+  return `<h3 class="${cls||''}">${title}</h3><div class="pl">${chips}</div>`;
+}
+const dur=m=>m?(m>=60?`${Math.floor(m/60)}h ${m%60}min`:`${m}min`):'';
+async function openItem(type,id){
+  dbody.innerHTML='<div class="mb"></div><div class="mc"><h2>Carregando…</h2></div>';
+  if(!dlg.open)dlg.showModal();
+  try{
+    const d=await api(`/${type}/${id}`,{append_to_response:'videos,watch/providers,recommendations',include_video_language:'pt,en,null'});
+    if(!d.overview){try{const en=await api(`/${type}/${id}`,{language:'en-US'});d.overview=en.overview}catch(e){}}
+    d._type=type;
+    const title=d.title||d.name,br=(d['watch/providers']?.results||{}).BR||{};
+    const free=[...(br.free||[]),...(br.ads||[])],sub=br.flatrate||[],pay=[...(br.rent||[]),...(br.buy||[])];
+    const vids=(d.videos?.results||[]).filter(v=>v.site==='YouTube');
+    const tr=vids.find(v=>v.iso_639_1==='pt'&&v.type==='Trailer')||vids.find(v=>v.type==='Trailer')||vids[0];
+    let recs=(d.recommendations?.results||[]).map(x=>(x._type=x.media_type||type,x));
+    if(st.kids)recs=recs.filter(kidsOk);
+    const meta=[yr(d),type==='tv'?(d.number_of_seasons?`${d.number_of_seasons} temporada${d.number_of_seasons>1?'s':''}`:'Série'):dur(d.runtime),(d.genres||[]).map(g=>g.name).slice(0,3).join(', '),d.vote_average?`Nota ${d.vote_average.toFixed(1).replace('.',',')}`:''].filter(Boolean);
+    const where=free.length||sub.length||pay.length
+      ?provBlock('Grátis (com anúncios)',free,br.link,'gfree')+provBlock('Nas assinaturas',sub,br.link)+provBlock('Alugar ou comprar',pay,br.link)
+      :'<h3>Onde assistir</h3><p class="note">Ainda não está disponível em nenhum serviço no Brasil.</p>';
+    dbody.innerHTML=`<div class="mb" style="${d.backdrop_path?`background-image:url('${IMG}w780${esc(d.backdrop_path)}')`:''}"></div>
+      <div class="mc"><h2>${esc(title)}</h2><div class="meta">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>
+      <div class="acts">${br.link?`<a class="btn main" href="${esc(br.link)}" target="_blank" rel="noopener">${free.length?'Assistir grátis':'Onde assistir'}</a>`:''}${tr?`<a class="btn ghost" href="https://www.youtube.com/watch?v=${esc(tr.key)}" target="_blank" rel="noopener">Ver trailer</a>`:''}<button class="btn ghost" id="dls"></button></div>
+      <p class="ov">${esc(d.overview||'Sem sinopse disponível.')}</p>
+      ${where}
+      ${recs.length?`<h3>Parecidos</h3><div class="track">${recs.slice(0,14).map(card).join('')}</div>`:''}</div>`;
+    const b=$('#dls');const paint=()=>b.textContent=inList(type,d.id)?'Na minha lista ✓':'+ Minha lista';paint();
+    b.onclick=()=>{toggleList(d);paint();if(st.tab==='lista'&&!st.view)renderList()};
+  }catch(e){dbody.innerHTML=`<div class="mc" style="margin:0;padding:60px 24px"><h2>Ops</h2><p>${esc(errMsg(e))}</p></div>`}
+}
+
+/* ---------- Chave ---------- */
+function openSetup(msg){
+  $('#kerr').textContent=msg||'';
+  $('#kin').value=key;
+  if(dlg.open)dlg.close();
+  if(!setup.open)setup.showModal();
+}
+setup.addEventListener('cancel',e=>{if(!key)e.preventDefault()});
+$('#kform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const k=$('#kin').value.trim();
+  if(!k){$('#kerr').textContent='Cole a chave primeiro.';return}
+  $('#ksave').disabled=true;$('#kerr').textContent='Verificando…';
+  try{await api('/genre/movie/list',{},k);key=k;LS.set('cf_key',k);setup.close();render()}
+  catch(err){$('#kerr').textContent=err.status===401?'O TMDB não aceitou essa chave. Confira se copiou inteira.':'Não consegui falar com o TMDB. Confira a internet e tente de novo.'}
+  $('#ksave').disabled=false;
+});
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click',e=>{
+  const c=e.target.closest('button.card');
+  if(c){openItem(c.dataset.type,c.dataset.id);return}
+  const a=e.target.closest('.arr');
+  if(a){const t=a.parentElement.querySelector('.track');t.scrollBy({left:(a.classList.contains('l')?-1:1)*t.clientWidth*.85,behavior:'smooth'});return}
+  const n=e.target.closest('[data-tab]');
+  if(n){st.tab=n.dataset.tab;st.view=null;LS.set('cf_tab',st.tab);$('#q').value='';render();scrollTo(0,0)}
+});
+$('#home').onclick=()=>{st.tab='inicio';st.view=null;LS.set('cf_tab','inicio');render();scrollTo(0,0)};
+$('#dx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;st.view={kind:'search',q};render();scrollTo(0,0)});
+const fr=$('#free'),kd=$('#kids');
+fr.checked=st.free;kd.checked=st.kids;
+fr.onchange=()=>{st.free=fr.checked;LS.set('cf_free',st.free);render()};
+kd.onchange=()=>{st.kids=kd.checked;LS.set('cf_kids',st.kids);if(st.view?.kind==='more')st.view=null;render()};
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.track')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const t=e.target.closest('.track');t.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*t.clientWidth*.85,behavior:'smooth'})}});
+
+render();
+if(!key)openSetup();
+}
+</script>
+</body>
+</html>

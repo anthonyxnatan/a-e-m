@@ -73,14 +73,14 @@ main{max-width:1300px;margin:auto;padding:8px 0 40px}
 .cy{color:var(--mute);font-size:13px;font-weight:700}
 .none{padding:0 20px;color:var(--mute)}
 </style>
-<nav><div class="nv"><a href="#filmes">Filmes</a><a href="#desenhos">Desenhos</a><a href="#musicas">Músicas</a><input id="q" type="search" placeholder="Buscar" aria-label="Buscar filme ou desenho" autocomplete="off"></div></nav>
+<nav><div class="nv"><a href="#r0">Barbie</a><a href="#r1">Animações</a><a href="#r2">Aventura</a><a href="#r3">Turma da Mônica</a><input id="q" type="search" placeholder="Buscar" aria-label="Buscar filme ou desenho" autocomplete="off"></div></nav>
 <main id="main"></main>
 
 <style>
 footer{max-width:1300px;margin:auto;padding:20px 20px 44px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer a{color:var(--ink)}
 </style>
-<footer>Todos os vídeos são dos canais oficiais no YouTube (Barbie Português, Turma da Mônica, Masha e o Urso, Miraculous, Nickelodeon, WB Kids e outros), em 1080p ou mais. O A &amp; M não hospeda vídeos: o player é o do próprio YouTube.</footer>
+<footer>Filmes completos e dublados dos canais oficiais no YouTube (Barbie Português, Filmelier TV, Turma da Mônica, Os Smurfs e Polly Pocket), todos em 1080p. O A &amp; M não hospeda vídeos: o player é o do próprio YouTube.</footer>
 
 <style>
 dialog{border:0;padding:0;background:#000;color:var(--ink);width:min(1200px,100vw);max-width:100vw;max-height:100vh;border-radius:14px;overflow:hidden}
@@ -95,10 +95,10 @@ dialog::backdrop{background:rgba(10,3,12,.92)}
 
 <script>
 {
-const B='Barbie Português',TM='Turma da Mônica';
+const FL='Filmelier TV BR';
 const S=[
  {sec:'filmes',name:'Filmes',rows:[
-  {t:'Filmes da Barbie',ch:B,f:1,items:[
+  {t:'Filmes da Barbie',f:1,items:[
    ['UvDeor_51QQ','Barbie em O Quebra-Nozes',4585,2001,'Clara ganha um boneco quebra-nozes e acaba encolhida numa terra mágica, onde precisa enfrentar o Rei dos Ratos para salvar o reino dos doces.'],
    ['lBpitQv-kTI','Barbie e a Magia do Pégaso',5059,2005,'A princesa Annika vê seu reino ameaçado por um feiticeiro e parte numa aventura com um cavalo voador mágico para quebrar o feitiço.'],
    ['-eCEAeDGDTg','Barbie em As 12 Princesas Bailarinas',4802,2006,'Genevieve e suas onze irmãs descobrem um mundo encantado onde podem dançar, e usam esse segredo para salvar o pai e o reino.'],
@@ -106,45 +106,27 @@ const S=[
    ['x27iPHXvJk0','Barbie e Suas Irmãs em Uma Aventura de Cavalos',4431,2013,'Barbie e as irmãs passam o verão numa escola de equitação na Suíça e se aproximam de um cavalo misterioso cercado de lendas.'],
    ['P2eo828nhlw','Barbie e Suas Irmãs em Uma Aventura de Cachorrinhos',4483,2015,'De volta à cidade natal, Barbie, as irmãs e os cachorrinhos saem numa caça ao tesouro cheia de pistas e confusões.'],
    ['Xwr5_gKDxMU','Barbie: Cidade Grande, Grandes Sonhos',3721,2021,'Uma Barbie de Malibu e outra do Brooklyn se conhecem num curso de música em Nova York e descobrem a força de cantar juntas.']]},
-  {t:'Turma da Mônica: Cine Gibi',ch:TM,f:1,items:[
-   ['Vh8wJw8AunI','Cine Gibi 3: Planos Infalíveis',4262,0,'Cebolinha e Cascão armam mais um plano infalível para pegar o coelhinho da Mônica, e é claro que nada sai como esperado.'],
+  {t:'Animações',f:1,items:[
+   ['AhIVcpc1JgE','Epa! Cadê o Noé? 2',5125,0,'A comida da Arca de Noé está acabando no meio do mar, e Finny e Leah partem numa aventura para salvar todos os bichos.'],
+   ['MqiGr5cPP9o','Amigos Alienígenas',5142,0,'A vida de Luis, um garoto de doze anos, vira de cabeça para baixo quando três alienígenas fofinhos caem perto da casa dele.'],
+   ['Pc2Itb1Wp7E','Playmobil: O Filme',5936,0,'Marla e o irmão Charlie atravessam um portal mágico e vão parar no mundo dos brinquedos Playmobil.'],
+   ['QGsZ2xhBbZY','O Reino Gelado 3: Fogo e Gelo',5342,0,'Uma família com talento raro para se meter em encrenca enfrenta uma nova aventura entre fogo e gelo.'],
+   ['6u4CX5lhPF0','Um Lobo em Pele de Cordeiro',5124,0,'Gray quer ser o líder da matilha e conquistar Bianca, mas um feitiço que dá errado o transforma em ovelha.'],
+   ['83GABTtBtxg','O Resgate da Princesa',5492,0,'Na época dos cavaleiros, um jovem se apaixona por uma princesa e precisa enfrentar a magia para salvá-la.'],
+   ['biFWseB5qbs','Capitão Dentes de Sabre & o Diamante Mágico',4942,0,'O pirata Dentes de Sabre corre para impedir que um diamante mágico caia em mãos erradas.'],
+   ['BRMc1DbpF5g','Capitão Sharky: O Pequeno Pirata',4655,0,'Sharky adora ser chamado de terror dos sete mares, mas descobre que ser pirata também é sobre amizade.'],
+   ['quVfiOMLxMs','Os Smurfs e a Flauta Mágica',4264,0,'A flauta mágica some da vila dos Smurfs e vai parar nas mãos do bagunceiro Peewit e do cavaleiro Johan.'],
+   ['AQ8ih99yU1s','Polly Pocket: Aventuras no Rio',3866,0,'Polly e os amigos embarcam num avião mágico até o Rio de Janeiro para devolver a gatinha Torta à sua dona.']]},
+  {t:'Aventura e comédia em família',f:1,items:[
+   ['EKpjCY9Oy-8','Meu Amigo Vampiro',4924,0,'Rudolph, um vampiro de treze anos, se junta a um amigo humano para escapar de um caçador de vampiros.'],
+   ['LX2FIJYYym4','De Volta aos Dinossauros',4823,0,'Duas crianças vivem a maior aventura de suas vidas numa viagem até o tempo dos dinossauros.'],
+   ['3vGXCPGJKC4','A Menina e o Leão',5923,0,'Mia se muda de Londres para uma fazenda de leões na África e cria uma amizade especial com um leão branco.'],
+   ['4M_nV78WZGM','Um Acampamento do Barulho',6041,0,'Comédia em família sobre dois irmãos que encaram um acampamento cheio de confusões.']]},
+  {t:'Turma da Mônica: Cine Gibi',f:1,items:[
+   ['Vh8wJw8AunI','Cine Gibi 3: Planos Infalíveis',4262,0,'Cebolinha e Cascão armam mais um plano infalível para pegar o coelhinho da Mônica, e nada sai como esperado.'],
    ['RdStCe8mcQc','Cine Gibi 4: Meninas e Meninos',4384,0,'Histórias da turma do Limoeiro sobre a eterna disputa entre meninas e meninos.'],
    ['JHZ-_0_qbBU','Cine Gibi 5: Luz, Câmera, Ação!',4293,0,'A turma se mete no mundo do cinema em várias histórias cheias de confusão.'],
-   ['hKV_4MEGsgg','Cine Gibi 6: Hora do Banho',4191,0,'Coletânea de histórias da turma, com o Cascão fugindo do banho como sempre.']]},
-  {t:'Mais filmes',ch:'Luccas Neto',f:1,items:[
-   ['x-W7pI74TKo','Luccas Neto em: Perdidos na Noite de Natal',2568,0,'Filme completo de Natal do Luccas Neto, liberado de graça no canal oficial.']]}
- ]},
- {sec:'desenhos',name:'Desenhos',rows:[
-  {t:'Miraculous: As Aventuras de Ladybug',ch:'Miraculous',items:[
-   ['-fnCpi_hvbY','Tormenta (Temporada 1, Ep. 1)',1309],['w9eWy5Ujqlg','Ladybug (Temporada 3, Ep. 24)',1309],['H2YOdaFuA2U','Compilação: Simplificador, Qilin e Família Querida',3917],['pOzjjL90vLs','Compilação Heróis: Penaltime, Risco e Contra-Ataque',4015,'4K']]},
-  {t:'Masha e o Urso',ch:'Masha e o Urso',items:[
-   ['VSfoV_xrh78','Viva! Verão! Férias!',3824],['52tORVtmpNU','Não é quem você espera',3907],['vp79lzOMODQ','O Segredo do Chef',4058],['XzyiXwrGiRA','Dia do Mel',4040]]},
-  {t:'Bob Esponja',ch:'Nickelodeon',items:[
-   ['wJE1w0AbkDY','Os 15 melhores episódios',9591],['AK0f43XvWao','Maratona de episódios clássicos',13621]]},
-  {t:'Os Smurfs',ch:'Os Smurfs Brasil',items:[
-   ['5cRfW-Ijrpw','2 horas dos melhores episódios',7919],['zn-7CvRqrd8','Temporada 1: 90 minutos de diversão',5361],['R0JAhn7F0AQ','60 minutos de Smurfs: Coletânea 1',3437]]},
-  {t:'Tom & Jerry',ch:'WB Kids Brasil',items:[
-   ['v74vhVyU51I','Coletânea de desenhos clássicos',1754],['sE26JzsCgEQ','A Noite Divertida',1619],['irhQxrrl7cg','A Gostosura',1573]]},
-  {t:'Turma da Mônica',ch:TM,items:[
-   ['M5Mof0JAUI0','Maratona em Casa com a Turma',3777],['AUebXlvQ8Bg','Maratona Cebolinha e Cascão',2492]]},
-  {t:'Patrulha Canina',ch:'Patrulha Canina Brasil',items:[
-   ['7w6RqAywUR8','Filhotes e o Tesouro do Pirata',1391],['dlQe-QHzFGg','O Acidente de Rubble no Parque',1968]]},
-  {t:'Polly Pocket',ch:'Polly Pocket Português',items:[
-   ['nSEFRPtRNBk','Festa do pijama com a Polly: 7 episódios',4449],['CaaaIVAlGwg','Feliz Ano Novo! Mais de 1 hora de episódios',5084],['t1ggpgH11LE','Temporada 2 completa: 26 episódios',16519]]},
-  {t:'Monster High',ch:'Monster High Português',items:[
-   ['TQ5tVdMedfY','Volume 2: todos os episódios, Parte 1',1535],['UHp8KFC5Ao4','Florripilante, Parte 1',1420]]},
-  {t:'Peppa Pig',ch:'Peppa Pig Brasil',items:[
-   ['unUcKHGyyoQ','Táxi da Srta. Rabbit e outros episódios',3776],['jFh4OLP99C8','Peppa vai ao Bufê de Natal',3088]]},
-  {t:'Pocoyo',ch:'Pocoyo Brasil',items:[
-   ['0rKOPS9zLAM','A Longa Viagem de Trem',7458],['HbhkJYzfG7Y','A Chave Mestra',7583]]},
-  {t:'O Show da Luna',ch:'O Show da Luna',items:[
-   ['FXdKwbOQce4','Melhores episódios da 1ª temporada',3616],['ahm9jfZjuY0','Como é dentro do nosso corpo?',4060]]},
-  {t:'Thomas e Seus Amigos',ch:'Thomas e Seus Amigos',items:[
-   ['EsY4nZ6eWeM','Aventuras em Sodor',3700],['tJotC0GXphY','Vamos Fazer Isso!',3700]]}
- ]},
- {sec:'musicas',name:'Músicas',rows:[
-  {t:'Para cantar junto',ch:'',items:[
-   ['5P8GcCpmGYQ','Galinha Pintadinha 1: álbum completo',1776],['I3ema_5Rs1M','Maratona Mundo Bita',3598],['8b8MX2TpCaQ','Bita e os Animais: álbum completo',1638]]}
+   ['hKV_4MEGsgg','Cine Gibi 6: Hora do Banho',4191,0,'Coletânea de histórias da turma, com o Cascão fugindo do banho como sempre.']]}
  ]}
 ];
 const $=s=>document.querySelector(s);
@@ -159,7 +141,7 @@ S.forEach(s=>s.rows.forEach(r=>r.items.forEach(([id,t,sec,y,sin,hd])=>{
 })));
 const card=f=>`<button class="card" data-id="${esc(f.id)}" aria-label="Assistir ${esc(f.t)}"><div class="th"><img loading="lazy" src="${img(f.id,'hqdefault')}" alt=""><span class="pl">${PLAY}</span><span class="hd">${esc(f.hd)}</span><span class="du">${dur(f.sec)}</span></div><div class="ct">${esc(f.short)}</div><div class="cy">${f.film?(f.y?f.y+' · Filme':'Filme'):esc(f.show)}</div></button>`;
 function home(){
-  $('#main').innerHTML=S.map(s=>`<section class="sec" id="${s.sec}"><h2 class="sh">${s.name}</h2>${s.rows.map(r=>{const it=ALL.filter(f=>f.sh===s.sec&&f.show===r.t);return `<div class="row"><div class="rh"><h3>${esc(r.t)}</h3><span>${it.length}</span></div><div class="rw"><button class="arr l" aria-label="Anterior">‹</button><div class="track">${it.map(card).join('')}</div><button class="arr r" aria-label="Próximo">›</button></div></div>`}).join('')}</section>`).join('');
+  $('#main').innerHTML=S.map(s=>`<section class="sec" id="${s.sec}">${s.rows.map(r=>{const it=ALL.filter(f=>f.sh===s.sec&&f.show===r.t);return `<div class="row sec" id="r${S[0].rows.indexOf(r)}"><div class="rh"><h3>${esc(r.t)}</h3><span>${it.length}</span></div><div class="rw"><button class="arr l" aria-label="Anterior">‹</button><div class="track">${it.map(card).join('')}</div><button class="arr r" aria-label="Próximo">›</button></div></div>`}).join('')}</section>`).join('');
 }
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 $('#q').addEventListener('input',e=>{
